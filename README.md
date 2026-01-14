@@ -71,4 +71,83 @@
 
 ---
 
+
+
+**Schema (MySQL v5.7)**
+
+    CREATE TABLE patients (
+      id INT PRIMARY KEY,
+      name VARCHAR(255),
+      date_of_birth DATE,
+      email VARCHAR (255),
+      phone_number VARCHAR(50),
+      weight DECIMAL(5,2), 
+      height INT
+      );
+      
+    INSERT INTO patients (id, name, date_of_birth, email, phone_number, weight, height)
+    VALUES
+    (1, 'John Doe', '1985-06-15', 'john.doe@gmail.com', '1234567890', 72.50, 180),
+    (2, 'Jane Smith', '1990-03-20', 'jane.smith@gmail.com', '987654321', 60.00, 165),
+    (3, 'Maria Garcia', '1978-12-05', NULL, '1122334455', 68.00, 170),
+    (4, 'James Brown', '2000-07-15', 'james.brown@yahoo.com', '5566778899', 80.25, 175),
+    (5, 'Emily Davis', '1995-02-10', 'emily.davis@outlook.com', '6677889900', 55.50, 160);
+    
+    UPDATE patients SET
+    email = 'john.updated@gmail.com'
+    WHERE name = 'John Doe';
+    
+    DELETE FROM patients
+    WHERE id = 3;
+    
+    ALTER TABLE patients 
+    ADD blood_type CHAR(3);
+    
+    UPDATE patients
+    SET blood_type = '0+'
+    WHERE name = 'John Doe';
+    
+    UPDATE patients
+    SET blood_type = 'AB+'
+    WHERE name = 'Jane Smith';
+    
+    UPDATE patients
+    SET blood_type = 'A-'
+    WHERE name = 'James Brown';
+    
+    UPDATE patients
+    SET blood_type = 'B+'
+    WHERE name = 'Emily Davis';
+    
+
+---
+
+**Query #1**
+
+    SELECT * FROM patients;
+
+| id  | name        | date_of_birth | email                   | phone_number | weight | height | blood_type |
+| --- | ----------- | ------------- | ----------------------- | ------------ | ------ | ------ | ---------- |
+| 1   | John Doe    | 1985-06-15    | john.updated@gmail.com  | 1234567890   | 72.5   | 180    | 0+         |
+| 2   | Jane Smith  | 1990-03-20    | jane.smith@gmail.com    | 987654321    | 60.0   | 165    | AB+        |
+| 4   | James Brown | 2000-07-15    | james.brown@yahoo.com   | 5566778899   | 80.25  | 175    | A-         |
+| 5   | Emily Davis | 1995-02-10    | emily.davis@outlook.com | 6677889900   | 55.5   | 160    | B+         |
+
+---
+**Query #2**
+
+    
+    
+    SELECT * FROM patients
+    LIMIT 2 OFFSET 2;
+
+| id  | name        | date_of_birth | email                   | phone_number | weight | height | blood_type |
+| --- | ----------- | ------------- | ----------------------- | ------------ | ------ | ------ | ---------- |
+| 4   | James Brown | 2000-07-15    | james.brown@yahoo.com   | 5566778899   | 80.25  | 175    | A-         |
+| 5   | Emily Davis | 1995-02-10    | emily.davis@outlook.com | 6677889900   | 55.5   | 160    | B+         |
+
+---
+
+[View on DB Fiddle](https://www.db-fiddle.com/f/m2m7CyydzDRguYgs1qJaYM/10)
+
 [View on DB Fiddle](https://www.db-fiddle.com/f/m2m7CyydzDRguYgs1qJaYM/6)
